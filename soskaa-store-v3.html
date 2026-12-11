@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>متجر 𝓼𝓸𝓼𝓴𝓪𝓪 | عالم الجمال واللطافة 🐾</title>
+
+    <!-- خطوط عربية عصرية وناعمة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- إعدادات ألوان متجر soskaa الوردية -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        pinky: {
+                            50: '#FFF5F8',
+                            100: '#FFE4EE',
+                            200: '#FFC6DC',
+                            300: '#FF9EC2',
+                            400: '#FF8FB1',
+                            500: '#FF6B9D',
+                            600: '#E84A7F',
+                            700: '#C92F64',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF5F8;
+            color: #4A2535;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF5F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFC6DC;
+            border-radius: 9999px;
+        }
+
+        /* أزرار دائرية بتصميم أذني القطة الكيوت 🐾 */
+        .cat-btn {
+            position: relative;
+            border-radius: 9999px !important;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+            overflow: visible !important;
+            cursor: pointer;
+            user-select: none;
+        }
+        .cat-btn:hover {
+            transform: translateY(-2px) scale(1.015);
+        }
+        .cat-btn:active {
+            transform: scale(0.96);
+        }
+
+        .cat-ears::before,
+        .cat-ears::after {
+            content: '';
+            position: absolute;
+            top: -7px;
+            width: 14px;
+            height: 14px;
+            background: inherit;
+            border-radius: 4px 12px 0 0;
+            z-index: 0;
+            pointer-events: none;
+            transition: transform 0.2s ease;
+        }
+        .cat-ears::before {
+            right: 18px;
+            transform: rotate(-18deg);
+        }
+        .cat-ears::after {
+            left: 18px;
+            transform: rotate(18deg) scaleX(-1);
+        }
+        .cat-ears:hover::before {
+            transform: rotate(-24deg) translateY(-2px);
+        }
+        .cat-ears:hover::after {
+            transform: rotate(24deg) scaleX(-1) translateY(-2px);
+        }
+
+        .fade-up {
+            animation: fadeUp 0.25s ease-out forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-pink-bg {
+            background-color: #FFF9FB;
+            background-image: radial-gradient(#FFC6DC 0.85px, transparent 0.85px);
+            background-size: 18px 18px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+    <!-- حاوية الإشعارات البصرية المنبثقة -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+    <!-- الشريط العلوي الموحد -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pinky-100 px-4 py-3 shadow-sm">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+            <div id="brand-logo-btn" class="flex items-center gap-2.5 cursor-pointer select-none">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pinky-500 to-pinky-300 flex items-center justify-center text-white shadow-md shadow-pinky-500/20 text-lg">
+                    🐱
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-pinky-600 tracking-wide leading-none">𝓼𝓸𝓼𝓴𝓪𝓪</h1>
+                    <span id="header-user-badge" class="text-[11px] font-bold text-pinky-400 block mt-0.5">أهلاً بكِ في متجرنا 🐾</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" id="top-cloud-btn" title="إعدادات السحابة و Firebase" class="w-9 h-9 rounded-full bg-pinky-50 text-pinky-500 hover:bg-pinky-100 flex items-center justify-center transition relative cursor-pointer">
+                    <i data-lucide="cloud" class="w-4 h-4"></i>
+                    <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white absolute -top-0.5 -right-0.5"></span>
+                </button>
+
+                <button type="button" id="top-cart-btn" class="relative px-3.5 py-2 rounded-full bg-pinky-100 text-pinky-600 font-bold text-xs flex items-center gap-1.5 hover:bg-pinky-200 transition cursor-pointer">
+                    <span>🐾</span>
+                    <span>السلة</span>
+                    <span id="cart-count-badge" class="bg-pinky-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button type="button" id="auth-action-btn" class="px-3.5 py-2 rounded-full bg-pinky-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-pinky-500/20 hover:bg-pinky-600 transition cursor-pointer">
+                    <i id="auth-action-icon" data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                    <span id="auth-action-text">دخول</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للتطبيق -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-5">
+
+        <!-- 1. شاشة تسجيل الدخول الأولية -->
+        <section id="view-login" class="fade-up max-w-md mx-auto py-3">
+            <div class="bg-white rounded-[32px] p-6 sm:p-8 shadow-xl shadow-pinky-500/10 border border-pinky-100 text-center">
+                <div class="w-20 h-20 rounded-full bg-pinky-100 mx-auto flex items-center justify-center text-4xl mb-3 shadow-inner">
+                    😻
+                </div>
+                <h2 class="text-2xl font-extrabold text-pinky-600">متجر 𝓼𝓸𝓼𝓴𝓪𝓪</h2>
+                <p class="text-xs text-pinky-400 font-semibold mt-1 mb-5">اختاري نوع الحساب للدخول بسهولة 🐾</p>
+
+                <div class="grid grid-cols-3 gap-2 bg-pinky-50 p-1.5 rounded-full mb-6 border border-pinky-100" role="tablist">
+                    <button type="button" id="role-tab-customer" data-role="customer" class="role-tab-btn py-2.5 rounded-full text-xs font-extrabold bg-pinky-500 text-white shadow-sm transition cursor-pointer">
+                        🛍️ عميل
+                    </button>
+                    <button type="button" id="role-tab-employee" data-role="employee" class="role-tab-btn py-2.5 rounded-full text-xs font-extrabold text-pinky-600 hover:bg-pinky-100 transition cursor-pointer">
+                        👩‍💼 موظف
+                    </button>
+                    <button type="button" id="role-tab-admin" data-role="admin" class="role-tab-btn py-2.5 rounded-full text-xs font-extrabold text-pinky-600 hover:bg-pinky-100 transition cursor-pointer">
+                        👑 مدير
+                    </button>
+                </div>
+
+                <!-- نموذج دخول العميل -->
+                <form id="form-login-customer" class="space-y-4 text-right">
+                    <div>
+                        <label for="cust-login-name" class="block text-xs font-bold text-pinky-700 mb-1.5 pr-2">الاسم الثلاثي *</label>
+                        <input type="text" id="cust-login-name" required placeholder="مثال: سلمى أحمد محمود" class="w-full px-4 py-3 rounded-full bg-pinky-50/70 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400 focus:bg-white transition">
+                    </div>
+                    <div>
+                        <label for="cust-login-phone" class="block text-xs font-bold text-pinky-700 mb-1.5 pr-2">رقم الموبايل *</label>
+                        <input type="tel" id="cust-login-phone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-full bg-pinky-50/70 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400 focus:bg-white transition">
+                    </div>
+                    <div class="pt-3">
+                        <button type="submit" id="btn-submit-customer" class="cat-btn cat-ears w-full py-3.5 bg-gradient-to-r from-pinky-500 to-pinky-400 text-white font-extrabold text-sm shadow-lg shadow-pinky-500/30 flex items-center justify-center gap-2">
+                            <span class="relative z-10">دخول المتجر</span>
+                            <span class="relative z-10">🐾</span>
+                        </button>
+                    </div>
+                    <div class="text-center pt-2">
+                        <button type="button" id="btn-browse-guest" class="text-xs font-bold text-pinky-500 hover:text-pinky-700 underline cursor-pointer py-1 px-2">
+                            تصفح كزائر ✨
+                        </button>
+                    </div>
+                </form>
+
+                <!-- نموذج دخول الموظف -->
+                <form id="form-login-employee" class="hidden space-y-4 text-right">
+                    <div>
+                        <label for="emp-login-name" class="block text-xs font-bold text-pinky-700 mb-1.5 pr-2">الاسم الثلاثي *</label>
+                        <input type="text" id="emp-login-name" required placeholder="اكتبي اسمك الثلاثي المسجل" class="w-full px-4 py-3 rounded-full bg-pinky-50/70 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400 focus:bg-white transition">
+                    </div>
+                    <div>
+                        <label for="emp-login-code" class="block text-xs font-bold text-pinky-700 mb-1.5 pr-2">كود الدخول *</label>
+                        <input type="password" id="emp-login-code" required placeholder="أدخلي كود الموظف" class="w-full px-4 py-3 rounded-full bg-pinky-50/70 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400 focus:bg-white transition">
+                    </div>
+                    <div class="pt-3">
+                        <button type="submit" id="btn-submit-employee" class="cat-btn cat-ears w-full py-3.5 bg-gradient-to-r from-pinky-500 to-pinky-400 text-white font-extrabold text-sm shadow-lg shadow-pinky-500/30 flex items-center justify-center gap-2">
+                            <span class="relative z-10">دخول لوحة الموظف</span>
+                            <span class="relative z-10">🐾</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- نموذج دخول المدير -->
+                <form id="form-login-admin" class="hidden space-y-4 text-right">
+                    <div class="bg-pinky-50 p-3 rounded-2xl text-center border border-pinky-100">
+                        <span class="text-xs font-bold text-pinky-600">مرحباً أستاذة سعاد صلاح 👑</span>
+                    </div>
+                    <div>
+                        <label for="admin-login-pass" class="block text-xs font-bold text-pinky-700 mb-1.5 pr-2">كلمة المرور *</label>
+                        <input type="password" id="admin-login-pass" required placeholder="أدخلي كلمة مرور المدير" class="w-full px-4 py-3 rounded-full bg-pinky-50/70 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400 focus:bg-white transition">
+                    </div>
+                    <div class="pt-3">
+                        <button type="submit" id="btn-submit-admin" class="cat-btn cat-ears w-full py-3.5 bg-gradient-to-r from-pinky-600 to-pinky-500 text-white font-extrabold text-sm shadow-lg shadow-pinky-500/30 flex items-center justify-center gap-2">
+                            <span class="relative z-10">دخول لوحة المدير</span>
+                            <span class="relative z-10">🐾</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. الصفحة الرئيسية للمتجر -->
+        <section id="view-home" class="hidden fade-up space-y-5">
+            <div class="bg-gradient-to-l from-pinky-500 via-pinky-400 to-pinky-300 rounded-[28px] p-6 text-white shadow-lg shadow-pinky-500/20 relative overflow-hidden">
+                <div class="relative z-10 max-w-md">
+                    <span class="inline-block bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold mb-2">✨ تشكيلة 𝓼𝓸𝓼𝓴𝓪𝓪 المميزة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-1">دلّلي نفسك بأجمل المنتجات والعروض!</h2>
+                    <p class="text-xs sm:text-sm text-pinky-50 font-medium mb-4">خصومات حصرية وتوصيل سريع لحد باب بيتك 🐾</p>
+                    <button type="button" id="hero-discounts-btn" class="cat-btn px-5 py-2.5 bg-white text-pinky-600 font-extrabold text-xs shadow-md flex items-center gap-1.5">
+                        <span>تصفحي الخصومات الآن</span>
+                        <span>🎁</span>
+                    </button>
+                </div>
+                <div class="absolute -left-4 -bottom-4 text-8xl opacity-25 select-none pointer-events-none">🐾</div>
+            </div>
+
+            <div class="space-y-3">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-pinky-400 absolute right-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="store-search-input" placeholder="ابحثي عن منتج في 𝓼𝓸𝓼𝓴𝓪𝓪..." class="w-full pr-11 pl-4 py-3 rounded-full bg-white border border-pinky-200 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                </div>
+
+                <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <button type="button" id="store-filter-all" data-filter="all" class="store-filter-btn cat-btn px-5 py-2 bg-pinky-500 text-white text-xs font-extrabold shadow-sm flex-shrink-0">
+                        🐾 كل المنتجات
+                    </button>
+                    <button type="button" id="store-filter-discounts" data-filter="discounts" class="store-filter-btn cat-btn px-5 py-2 bg-white text-pinky-600 border border-pinky-200 text-xs font-extrabold flex-shrink-0">
+                        🔥 العروض والخصومات
+                    </button>
+                </div>
+            </div>
+
+            <div id="store-products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 3. سلة المشتريات وإتمام الطلب -->
+        <section id="view-cart" class="hidden fade-up space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-extrabold text-pinky-700 flex items-center gap-2">
+                    <span>🛍️</span>
+                    <span>سلة مشترياتك</span>
+                </h2>
+                <button type="button" id="cart-continue-shopping-btn" class="text-xs font-bold text-pinky-500 hover:underline cursor-pointer">
+                    + إضافة منتجات أخرى
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <div id="cart-checkout-box" class="hidden bg-white rounded-[28px] p-5 border border-pinky-100 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-pinky-100 pb-3">
+                    <span class="text-sm font-bold text-pinky-700">الإجمالي النهائي:</span>
+                    <span id="cart-total-price" class="text-xl font-extrabold text-pinky-600">0 ج.م</span>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label for="checkout-address" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">عنوان التوصيل بالتفصيل *</label>
+                        <input type="text" id="checkout-address" placeholder="المحافظة - المنطقة - اسم الشارع - رقم العقار" class="w-full px-4 py-3 rounded-full bg-pinky-50/70 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                    </div>
+                    <div>
+                        <label for="checkout-notes" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">ملاحظات إضافية (اختياري)</label>
+                        <input type="text" id="checkout-notes" placeholder="أي تفاصيل إضافية تودين إضافتها للطلب..." class="w-full px-4 py-3 rounded-full bg-pinky-50/70 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                    </div>
+                </div>
+
+                <button type="button" id="btn-submit-order" class="cat-btn cat-ears w-full py-3.5 bg-gradient-to-r from-pinky-500 to-pinky-400 text-white font-extrabold text-sm shadow-lg shadow-pinky-500/30 flex items-center justify-center gap-2 mt-2">
+                    <span class="relative z-10">تأكيد وإرسال الطلب الآن</span>
+                    <span class="relative z-10">🐾</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. طلباتي -->
+        <section id="view-my-orders" class="hidden fade-up space-y-4">
+            <h2 class="text-xl font-extrabold text-pinky-700 flex items-center gap-2">
+                <span>📦</span>
+                <span>طلباتي السابقة والحالية</span>
+            </h2>
+            <div id="customer-orders-list" class="space-y-3"></div>
+        </section>
+
+        <!-- 5. الشات -->
+        <section id="view-chat" class="hidden fade-up">
+            <div class="bg-white rounded-[28px] border border-pinky-100 shadow-sm overflow-hidden flex flex-col h-[calc(100vh-185px)] min-h-[420px]">
+                <div class="bg-gradient-to-r from-pinky-500 to-pinky-400 px-5 py-3.5 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
+                            🐱
+                        </div>
+                        <div>
+                            <h3 id="single-chat-title" class="font-extrabold text-sm">محادثة إدارة متجر 𝓼𝓸𝓼𝓴𝓪𝓪</h3>
+                            <p id="single-chat-subtitle" class="text-[11px] text-pinky-100">متواجدون للرد على استفساراتك 🐾</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="single-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 chat-pink-bg"></div>
+
+                <form id="form-single-chat" class="p-3 bg-white border-t border-pinky-100 flex items-center gap-2">
+                    <input type="text" id="single-chat-input" placeholder="اكتبي رسالتك هنا..." autocomplete="off" class="flex-1 px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                    <button type="submit" class="cat-btn px-5 py-2.5 bg-pinky-500 text-white font-bold text-xs flex items-center gap-1 shadow-sm">
+                        <span>إرسال</span>
+                        <span>🐾</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. لوحة الموظف -->
+        <section id="view-employee" class="hidden fade-up space-y-5">
+            <div class="bg-gradient-to-l from-pinky-500 to-pinky-400 rounded-[28px] p-5 text-white shadow-md">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-bold">لوحة الموظف 👩‍💼</span>
+                        <h2 id="emp-dash-name" class="text-xl font-extrabold mt-1">اسم الموظف</h2>
+                    </div>
+                    <div class="text-3xl">🐾</div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 text-center">
+                        <span class="text-xs text-pinky-100 block">الأوردرات المنجزة</span>
+                        <span id="emp-dash-orders-count" class="text-2xl font-extrabold">0</span>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 text-center">
+                        <span class="text-xs text-pinky-100 block">إجمالي مبيعاتي</span>
+                        <span id="emp-dash-sales-total" class="text-2xl font-extrabold">0 ج.م</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="emp-sub-orders" class="cat-btn py-3 bg-pinky-500 text-white font-extrabold text-xs shadow-sm">
+                    📦 متابعة وتأكيد الطلبات
+                </button>
+                <button type="button" id="emp-open-chat-btn" class="cat-btn py-3 bg-white text-pinky-600 border border-pinky-200 font-extrabold text-xs relative">
+                    💬 شات خاص مع المدير
+                </button>
+            </div>
+
+            <div id="emp-orders-container" class="space-y-3"></div>
+        </section>
+
+        <!-- 7. لوحة تحكم المدير -->
+        <section id="view-admin" class="hidden fade-up space-y-5">
+            <div class="bg-white rounded-[28px] p-5 border border-pinky-100 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="text-xs font-bold text-pinky-500 bg-pinky-50 px-3 py-1 rounded-full">👑 الإدارة العامة</span>
+                        <h2 class="text-xl font-extrabold text-pinky-700 mt-1">أهلاً أستاذة سعاد صلاح</h2>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-pinky-100 flex items-center justify-center text-2xl">
+                        😻
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <button type="button" id="admin-menu-products" data-section="products" class="admin-menu-btn w-full p-3.5 rounded-full bg-pinky-500 text-white font-extrabold text-xs flex items-center justify-between px-5 shadow-sm transition cursor-pointer">
+                        <span class="flex items-center gap-2"><span>🎀</span> إدارة المنتجات والخصومات ورفع الصور</span>
+                        <span>🐾</span>
+                    </button>
+
+                    <button type="button" id="admin-menu-orders" data-section="orders" class="admin-menu-btn w-full p-3.5 rounded-full bg-pinky-50 text-pinky-700 hover:bg-pinky-100 font-extrabold text-xs flex items-center justify-between px-5 transition cursor-pointer">
+                        <span class="flex items-center gap-2"><span>📦</span> إدارة وتأكيد طلبات العملاء</span>
+                        <span id="admin-pending-orders-badge" class="bg-pinky-500 text-white px-2.5 py-0.5 rounded-full text-[11px]">0</span>
+                    </button>
+
+                    <button type="button" id="admin-menu-employees" data-section="employees" class="admin-menu-btn w-full p-3.5 rounded-full bg-pinky-50 text-pinky-700 hover:bg-pinky-100 font-extrabold text-xs flex items-center justify-between px-5 transition cursor-pointer">
+                        <span class="flex items-center gap-2"><span>👩‍💼</span> إدارة الموظفين ومتابعة شغلهم وأكوادهم</span>
+                        <span id="admin-emp-count-badge" class="bg-pinky-200 text-pinky-700 px-2.5 py-0.5 rounded-full text-[11px]">0</span>
+                    </button>
+
+                    <button type="button" id="admin-menu-customers" data-section="customers" class="admin-menu-btn w-full p-3.5 rounded-full bg-pinky-50 text-pinky-700 hover:bg-pinky-100 font-extrabold text-xs flex items-center justify-between px-5 transition cursor-pointer">
+                        <span class="flex items-center gap-2"><span>👥</span> العملاء المسجلين والشات معهم</span>
+                        <span id="admin-cust-count-badge" class="bg-pinky-200 text-pinky-700 px-2.5 py-0.5 rounded-full text-[11px]">0</span>
+                    </button>
+
+                    <button type="button" id="admin-menu-chats" data-section="chats" class="admin-menu-btn w-full p-3.5 rounded-full bg-pinky-50 text-pinky-700 hover:bg-pinky-100 font-extrabold text-xs flex items-center justify-between px-5 transition cursor-pointer">
+                        <span class="flex items-center gap-2"><span>💬</span> مركز الرسائل (شات الموظفين والعملاء)</span>
+                        <span id="admin-unread-chats-badge" class="hidden bg-rose-500 text-white px-2.5 py-0.5 rounded-full text-[11px]">جديد</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- قسم المنتجات -->
+            <div id="admin-sec-products" class="space-y-4">
+                <div class="bg-white rounded-[28px] p-5 border border-pinky-100 shadow-sm">
+                    <h3 class="font-extrabold text-base text-pinky-700 mb-4 flex items-center gap-2">
+                        <span>✨</span>
+                        <span>إضافة منتج جديد للمتجر</span>
+                    </h3>
+                    <form id="form-add-product" class="space-y-3">
+                        <div>
+                            <label for="prod-name" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">اسم المنتج *</label>
+                            <input type="text" id="prod-name" required placeholder="مثال: طقم عناية بالبشرة وردي" class="w-full px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                        </div>
+
+                        <div>
+                            <label for="prod-details" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">تفاصيل المنتج *</label>
+                            <textarea id="prod-details" required rows="2" placeholder="اكتبي وصف وتفاصيل المنتج هنا..." class="w-full px-4 py-2.5 rounded-2xl bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="prod-price" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">السعر الأساسي (ج.م) *</label>
+                                <input type="number" id="prod-price" required min="1" placeholder="250" class="w-full px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                            </div>
+                            <div>
+                                <label for="prod-discount-price" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">السعر بعد الخصم (اختياري)</label>
+                                <input type="number" id="prod-discount-price" min="0" placeholder="199" class="w-full px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="prod-image-url" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">صورة المنتج (رفع من جهازك أو رابط صورة) *</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="prod-image-url" required placeholder="https://example.com/image.jpg أو ارفعي من جهازك" class="flex-1 px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                                <label for="prod-image-file" class="cat-btn px-4 py-2.5 bg-pinky-100 hover:bg-pinky-200 text-pinky-700 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer flex-shrink-0 border border-pinky-200">
+                                    <span>📷</span>
+                                    <span>رفع من الجهاز</span>
+                                </label>
+                                <input type="file" id="prod-image-file" accept="image/*" class="hidden">
+                            </div>
+                        </div>
+
+                        <div id="prod-image-preview-box" class="hidden bg-pinky-50 rounded-2xl p-3 border border-pinky-200 text-center">
+                            <span class="text-[11px] font-bold text-pinky-500 block mb-2">معاينة صورة المنتج:</span>
+                            <img id="prod-image-preview" src="" alt="معاينة" class="w-32 h-32 object-cover rounded-2xl mx-auto shadow-sm border-2 border-white">
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="cat-btn cat-ears w-full py-3 bg-pinky-500 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2">
+                                <span class="relative z-10">رفع ونشر المنتج الآن</span>
+                                <span class="relative z-10">🐾</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-extrabold text-sm text-pinky-700 px-2">المنتجات المعروضة حالياً:</h3>
+                    <div id="admin-products-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- قسم الطلبات -->
+            <div id="admin-sec-orders" class="hidden space-y-3">
+                <h3 class="font-extrabold text-base text-pinky-700 px-2">📦 جميع طلبات العملاء:</h3>
+                <div id="admin-orders-list" class="space-y-3"></div>
+            </div>
+
+            <!-- قسم الموظفين -->
+            <div id="admin-sec-employees" class="hidden space-y-4">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-extrabold text-base text-pinky-700">👩‍💼 فريق العمل والموظفين</h3>
+                    <button type="button" id="btn-open-add-employee" class="cat-btn px-4 py-2.5 bg-pinky-500 text-white font-extrabold text-xs shadow-sm flex items-center gap-1.5">
+                        <span>+ إضافة موظف</span>
+                        <span>🐾</span>
+                    </button>
+                </div>
+                <div id="admin-employees-list" class="space-y-3"></div>
+            </div>
+
+            <!-- قسم العملاء -->
+            <div id="admin-sec-customers" class="hidden space-y-3">
+                <h3 class="font-extrabold text-base text-pinky-700 px-2">👥 العملاء المسجلين في المتجر:</h3>
+                <div id="admin-customers-list" class="space-y-3"></div>
+            </div>
+
+            <!-- قسم مركز الشات للمدير -->
+            <div id="admin-sec-chats" class="hidden space-y-3">
+                <div class="bg-white rounded-[28px] border border-pinky-100 shadow-sm overflow-hidden">
+                    <div class="p-4 bg-pinky-50 border-b border-pinky-100 space-y-2">
+                        <label for="admin-chat-target-select" class="block text-xs font-extrabold text-pinky-700">اختاري الشخص للمحادثة الخاصة:</label>
+                        <select id="admin-chat-target-select" class="w-full px-4 py-2.5 rounded-full bg-white border border-pinky-200 text-xs font-bold text-pinky-700 focus:outline-none">
+                            <option value="">-- اختاري موظف أو عميل لبدء الشات --</option>
+                        </select>
+                    </div>
+
+                    <div id="admin-chat-messages" class="h-80 overflow-y-auto p-4 space-y-3 chat-pink-bg">
+                        <div class="text-center text-xs text-pinky-400 py-10">اختاري موظفاً أو عميلاً من القائمة بالأعلى لعرض المحادثة الخاصة 🐾</div>
+                    </div>
+
+                    <form id="form-admin-chat" class="p-3 bg-white border-t border-pinky-100 flex items-center gap-2">
+                        <input type="text" id="admin-chat-input" placeholder="اكتبي رسالتك هنا..." autocomplete="off" class="flex-1 px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none">
+                        <button type="submit" class="cat-btn px-5 py-2.5 bg-pinky-500 text-white font-bold text-xs flex items-center gap-1">
+                            <span>إرسال</span>
+                            <span>🐾</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-pinky-100 px-2 py-2 shadow-[0_-4px_20px_rgba(255,107,157,0.08)]">
+        <div class="max-w-md mx-auto flex items-center justify-around">
+            <button type="button" id="bnav-home" data-nav="home" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-pinky-600 bg-pinky-50 font-extrabold text-[11px] transition cursor-pointer">
+                <span class="text-lg">🏠</span>
+                <span>المتجر</span>
+            </button>
+
+            <button type="button" id="bnav-cart" data-nav="cart" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-pinky-400 font-bold text-[11px] transition relative cursor-pointer">
+                <span class="text-lg">🛍️</span>
+                <span>السلة</span>
+                <span id="bnav-cart-dot" class="hidden w-2 h-2 rounded-full bg-pinky-500 absolute top-1.5 right-3"></span>
+            </button>
+
+            <button type="button" id="bnav-my-orders" data-nav="my-orders" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-pinky-400 font-bold text-[11px] transition cursor-pointer">
+                <span class="text-lg">📦</span>
+                <span>طلباتي</span>
+            </button>
+
+            <button type="button" id="bnav-chat" data-nav="chat" class="bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-pinky-400 font-bold text-[11px] transition relative cursor-pointer">
+                <span class="text-lg">💬</span>
+                <span>الشات</span>
+            </button>
+
+            <button type="button" id="bnav-dashboard" data-nav="dashboard" class="hidden bnav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-pinky-400 font-bold text-[11px] transition cursor-pointer">
+                <span class="text-lg">👑</span>
+                <span id="bnav-dashboard-label">الإدارة</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- النوافذ المنبثقة -->
+    <div id="modal-add-employee" class="fixed inset-0 bg-pinky-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[32px] max-w-md w-full p-6 shadow-2xl border border-pinky-100 fade-up">
+            <div class="flex items-center justify-between pb-3 border-b border-pinky-100">
+                <h3 class="font-extrabold text-lg text-pinky-700 flex items-center gap-2">
+                    <span>👩‍💼</span>
+                    <span>إضافة موظف جديد</span>
+                </h3>
+                <button type="button" data-close-modal="modal-add-employee" class="close-modal-btn w-8 h-8 rounded-full bg-pinky-50 text-pinky-500 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <form id="form-create-employee" class="mt-4 space-y-4">
+                <div>
+                    <label for="new-emp-name" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">اسم الموظف الثلاثي *</label>
+                    <input type="text" id="new-emp-name" required placeholder="مثال: مريم خالد حسن" class="w-full px-4 py-3 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                </div>
+                <div>
+                    <label for="new-emp-code" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">كود الدخول الخاص بالموظف *</label>
+                    <input type="text" id="new-emp-code" required placeholder="مثال: soskaa2026" class="w-full px-4 py-3 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                </div>
+                <div>
+                    <label for="new-emp-phone" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">رقم الموبايل (اختياري)</label>
+                    <input type="tel" id="new-emp-phone" placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none focus:ring-2 focus:ring-pinky-400">
+                </div>
+                <div class="pt-2">
+                    <button type="submit" class="cat-btn cat-ears w-full py-3.5 bg-pinky-500 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2">
+                        <span class="relative z-10">إنشاء حساب الموظف</span>
+                        <span class="relative z-10">🐾</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-edit-emp-code" class="fixed inset-0 bg-pinky-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[32px] max-w-sm w-full p-6 shadow-2xl border border-pinky-100 fade-up">
+            <div class="flex items-center justify-between pb-3 border-b border-pinky-100">
+                <h3 class="font-extrabold text-base text-pinky-700">🔑 تغيير كود دخول الموظف</h3>
+                <button type="button" data-close-modal="modal-edit-emp-code" class="close-modal-btn w-8 h-8 rounded-full bg-pinky-50 text-pinky-500 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <form id="form-edit-emp-code" class="mt-4 space-y-4">
+                <input type="hidden" id="edit-code-emp-id">
+                <p id="edit-code-emp-label" class="text-xs font-bold text-pinky-500"></p>
+                <div>
+                    <label for="edit-code-new-val" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">الكود الجديد *</label>
+                    <input type="text" id="edit-code-new-val" required placeholder="أدخلي الكود الجديد" class="w-full px-4 py-3 rounded-full bg-pinky-50 border border-pinky-200 text-sm focus:outline-none">
+                </div>
+                <button type="submit" class="cat-btn w-full py-3 bg-pinky-500 text-white font-extrabold text-sm">حفظ الكود الجديد 🐾</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-edit-discount" class="fixed inset-0 bg-pinky-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[32px] max-w-sm w-full p-6 shadow-2xl border border-pinky-100 fade-up">
+            <div class="flex items-center justify-between pb-3 border-b border-pinky-100">
+                <h3 class="font-extrabold text-base text-pinky-700">🏷️ تعديل سعر وخصم المنتج</h3>
+                <button type="button" data-close-modal="modal-edit-discount" class="close-modal-btn w-8 h-8 rounded-full bg-pinky-50 text-pinky-500 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <form id="form-edit-discount" class="mt-4 space-y-4">
+                <input type="hidden" id="edit-disc-prod-id">
+                <p id="edit-disc-prod-name" class="text-xs font-extrabold text-pinky-600"></p>
+                <div>
+                    <label for="edit-disc-base-price" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">السعر الأساسي (ج.م)</label>
+                    <input type="number" id="edit-disc-base-price" required min="1" class="w-full px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm">
+                </div>
+                <div>
+                    <label for="edit-disc-new-price" class="block text-xs font-bold text-pinky-700 mb-1 pr-2">السعر بعد الخصم (اتركيه فارغاً لإلغاء الخصم)</label>
+                    <input type="number" id="edit-disc-new-price" min="0" class="w-full px-4 py-2.5 rounded-full bg-pinky-50 border border-pinky-200 text-sm">
+                </div>
+                <button type="submit" class="cat-btn w-full py-3 bg-pinky-500 text-white font-extrabold text-sm">تحديث السعر والخصم 🐾</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-firebase" class="fixed inset-0 bg-pinky-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[32px] max-w-md w-full p-6 shadow-2xl border border-pinky-100 fade-up">
+            <div class="flex items-center justify-between pb-3 border-b border-pinky-100">
+                <h3 class="font-extrabold text-base text-pinky-700 flex items-center gap-2">
+                    <span>☁️</span>
+                    <span>ربط قاعدة بيانات Firebase</span>
+                </h3>
+                <button type="button" data-close-modal="modal-firebase" class="close-modal-btn w-8 h-8 rounded-full bg-pinky-50 text-pinky-500 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div class="mt-3 space-y-3 text-xs text-pinky-700">
+                <p id="firebase-status-text" class="bg-pinky-50 p-3 rounded-2xl font-semibold leading-relaxed">
+                    التطبيق مرتبط بمشروع <b>soskaa</b> في Firebase ويعمل مع التخزين المحلي الاحتياطي:
+                </p>
+                <textarea id="firebase-config-input" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", ...}' class="w-full p-3 rounded-2xl bg-pinky-50 border border-pinky-200 font-mono text-[11px] focus:outline-none text-left" dir="ltr"></textarea>
+                <div class="flex gap-2">
+                    <button type="button" id="btn-save-firebase" class="cat-btn flex-1 py-3 bg-pinky-500 text-white font-extrabold text-xs">حفظ وتفعيل الربط 🐾</button>
+                    <button type="button" id="btn-clear-firebase" class="cat-btn px-4 py-3 bg-pinky-100 text-pinky-700 font-bold text-xs">إعادة ضبط</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const ADMIN_PASSWORD = "soaad.salah2392008";
+        const DEFAULT_EMP_CODE = "soskaa8002932";
+        const LOCAL_STORAGE_KEY = "soskaa_store_realtime_v2";
+        const CUSTOM_FB_KEY = "soskaa_custom_firebase_config";
+        const MAX_FIRESTORE_IMAGE_CHARS = 780000;
+
+        let db = null;
+        let auth = null;
+        let fbUser = null;
+        let useCloud = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'soskaa-pink-store';
+
+        function formatChatClock(timestampOrDate = Date.now()) {
+            const d = timestampOrDate instanceof Date ? timestampOrDate : new Date(Number(timestampOrDate) || Date.now());
+            if (isNaN(d.getTime())) return formatChatClock(Date.now());
+            const hours24 = d.getHours();
+            const minutes = String(d.getMinutes()).padStart(2, '0');
+            const period = hours24 >= 12 ? 'م' : 'ص';
+            const hours12 = String(hours24 % 12 || 12).padStart(2, '0');
+            return `${hours12}:${minutes} ${period}`;
+        }
+
+        function resolveMessageTime(msg) {
+            if (msg && typeof msg.timestamp === 'number' && !isNaN(msg.timestamp)) {
+                return formatChatClock(msg.timestamp);
+            }
+            if (msg && typeof msg.time === 'string' && msg.time.trim()) {
+                return msg.time.trim();
+            }
+            return formatChatClock(Date.now());
+        }
+
+        const defaultStoreData = {
+            products: [
+                {
+                    id: "prod_1",
+                    name: "مجموعة عناية وردية فاخرة",
+                    details: "ترطيب عميق ولمسة ناعمة تدوم طوال اليوم برائحة الورد والقطط اللطيفة.",
+                    price: 350,
+                    discountPrice: 279,
+                    imageUrl: "https://placehold.co/500x360/FFE4EE/E84A7F?text=soskaa+Pink+Care+🐾"
+                },
+                {
+                    id: "prod_2",
+                    name: "مقلمة وحقيبة قطط مخملية",
+                    details: "خامة مخملية ناعمة جداً بتصميم قطط كيوت مناسب للجامعة والعمل والشنطة اليومية.",
+                    price: 180,
+                    discountPrice: null,
+                    imageUrl: "https://placehold.co/500x360/FFF0F5/C92F64?text=Cute+Cat+Pouch+🐱"
+                },
+                {
+                    id: "prod_3",
+                    name: "معطر جسم بنفحات الفانيليا والتوت",
+                    details: "ثبات رائع وانتعاش يدوم لساعات طويلة بعبوة وردية أنيقة.",
+                    price: 290,
+                    discountPrice: 220,
+                    imageUrl: "https://placehold.co/500x360/FFE4EE/E84A7F?text=Berry+Vanilla+Mist+✨"
+                }
+            ],
+            employees: [
+                {
+                    id: "emp_default",
+                    name: "سارة محمد علي",
+                    code: "soskaa8002932",
+                    phone: "01000000000",
+                    active: true,
+                    ordersCount: 0,
+                    totalSales: 0
+                }
+            ],
+            customers: [],
+            orders: [],
+            messages: []
+        };
+
+        const state = {
+            currentUser: null,
+            products: [],
+            employees: [],
+            customers: [],
+            orders: [],
+            messages: [],
+            cart: [],
+            storeFilter: 'all',
+            adminChatTargetId: ''
+        };
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            if (!box) return;
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-500' : (type === 'info' ? 'bg-pinky-600' : 'bg-pinky-500');
+            toast.className = `${bg} text-white px-5 py-3 rounded-full shadow-lg text-xs font-extrabold text-center fade-up pointer-events-auto`;
+            toast.textContent = msg;
+            box.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function playCuteNotificationSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.25);
+            } catch (e) {}
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function saveLocalCache() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({
+                    products: state.products,
+                    employees: state.employees,
+                    customers: state.customers,
+                    orders: state.orders,
+                    messages: state.messages,
+                    cart: state.cart
+                }));
+            } catch (e) {}
+        }
+
+        function loadLocalCache() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) {
+                    state.products = [...defaultStoreData.products];
+                    state.employees = [...defaultStoreData.employees];
+                    state.customers = [];
+                    state.orders = [];
+                    state.messages = [];
+                    state.cart = [];
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                state.products = Array.isArray(parsed.products) && parsed.products.length ? parsed.products : [...defaultStoreData.products];
+                state.employees = Array.isArray(parsed.employees) && parsed.employees.length ? parsed.employees : [...defaultStoreData.employees];
+                state.customers = Array.isArray(parsed.customers) ? parsed.customers : [];
+                state.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+                state.messages = Array.isArray(parsed.messages) ? parsed.messages.map(m => ({
+                    ...m,
+                    timestamp: typeof m.timestamp === 'number' ? m.timestamp : Date.now(),
+                    time: resolveMessageTime(m)
+                })) : [];
+                state.cart = Array.isArray(parsed.cart) ? parsed.cart : [];
+            } catch (e) {
+                state.products = [...defaultStoreData.products];
+                state.employees = [...defaultStoreData.employees];
+            }
+        }
+
+        function colRef(name) {
+            return collection(db, 'artifacts', appId, 'public', 'data', name);
+        }
+
+        async function syncRecord(colName, item) {
+            saveLocalCache();
+            if (!useCloud || !db || !fbUser) return;
+            try {
+                await setDoc(doc(colRef(colName), item.id), item);
+            } catch (e) {
+                console.warn('Firestore sync warning:', e);
+            }
+        }
+
+        async function removeRecord(colName, id) {
+            saveLocalCache();
+            if (!useCloud || !db || !fbUser) return;
+            try {
+                await deleteDoc(doc(colRef(colName), id));
+            } catch (e) {
+                console.warn('Firestore delete warning:', e);
+            }
+        }
+
+        function updateCloudIndicator(connected) {
+            const dot = document.getElementById('cloud-status-dot');
+            const statusText = document.getElementById('firebase-status-text');
+            if (connected) {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white absolute -top-0.5 -right-0.5';
+                if (statusText) statusText.innerHTML = 'متصل سحابياً بـ <b>Firebase (soskaa)</b> ويعمل لدى الجميع في الوقت الفعلي 🐾';
+            } else {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white absolute -top-0.5 -right-0.5';
+                if (statusText) statusText.innerHTML = 'يعمل حالياً بالتخزين الفوري والاحتياطي ويمكنكِ تفعيل أو تعديل إعدادات <code class="bg-white px-1.5 py-0.5 rounded text-pinky-600">firebaseConfig</code> من هنا:';
+            }
+        }
+
+        function getFirebaseConfig() {
+            try {
+                const customRaw = localStorage.getItem(CUSTOM_FB_KEY);
+                if (customRaw) {
+                    const parsed = JSON.parse(customRaw);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch (e) {}
+
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try {
+                    const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                    if (envCfg && envCfg.apiKey && envCfg.projectId) return envCfg;
+                } catch (e) {}
+            }
+
+            return {
+                apiKey: "AIzaSyDCWH3Vbh_53Cdp2in6PYpZWi1InqrQgE0",
+                authDomain: "soskaa.firebaseapp.com",
+                projectId: "soskaa",
+                storageBucket: "soskaa.firebasestorage.app",
+                messagingSenderId: "800467070795",
+                appId: "1:800467070795:web:3c4f2fa5267c0c37f042ce",
+                measurementId: "G-JB12QJZG16"
+            };
+        }
+
+        async function initFirebaseRealtime() {
+            const cfg = getFirebaseConfig();
+            if (!cfg) {
+                useCloud = false;
+                updateCloudIndicator(false);
+                return;
+            }
+
+            try {
+                const app = initializeApp(cfg);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    fbUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    fbUser = cred.user;
+                }
+
+                useCloud = true;
+                updateCloudIndicator(true);
+
+                let firstLoad = { products: true, employees: true, customers: true, orders: true, messages: true };
+
+                onSnapshot(colRef('products'), (snap) => {
+                    const items = snap.docs.map(d => d.data());
+                    if (items.length > 0) {
+                        state.products = items;
+                    } else if (firstLoad.products && state.products.length > 0) {
+                        state.products.forEach(p => syncRecord('products', p));
+                    }
+                    firstLoad.products = false;
+                    saveLocalCache();
+                    renderStoreProducts();
+                    renderAdminProducts();
+                }, () => {
+                    useCloud = false;
+                    updateCloudIndicator(false);
+                });
+
+                onSnapshot(colRef('employees'), (snap) => {
+                    const items = snap.docs.map(d => d.data());
+                    if (items.length > 0) {
+                        state.employees = items;
+                    } else if (firstLoad.employees && state.employees.length > 0) {
+                        state.employees.forEach(e => syncRecord('employees', e));
+                    }
+                    firstLoad.employees = false;
+                    saveLocalCache();
+                    renderAdminEmployees();
+                    populateAdminChatTargets();
+                });
+
+                onSnapshot(colRef('customers'), (snap) => {
+                    state.customers = snap.docs.map(d => d.data());
+                    saveLocalCache();
+                    renderAdminCustomers();
+                    populateAdminChatTargets();
+                });
+
+                onSnapshot(colRef('orders'), (snap) => {
+                    const prevCount = state.orders.length;
+                    const items = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.orders = items;
+                    saveLocalCache();
+
+                    if (!firstLoad.orders && items.length > prevCount) {
+                        playCuteNotificationSound();
+                        if (state.currentUser && (state.currentUser.role === 'admin' || state.currentUser.role === 'employee')) {
+                            showToast('📦 وصل طلب جديد للمتجر!', 'info');
+                        }
+                    }
+                    firstLoad.orders = false;
+
+                    renderCustomerOrders();
+                    renderAdminOrders();
+                    renderEmployeeDashboard();
+                });
+
+                onSnapshot(colRef('messages'), (snap) => {
+                    const prevCount = state.messages.length;
+                    const items = snap.docs.map(d => {
+                        const m = d.data();
+                        const ts = typeof m.timestamp === 'number' ? m.timestamp : (m.createdAt || Date.now());
+                        return {
+                            ...m,
+                            timestamp: ts,
+                            time: resolveMessageTime({ ...m, timestamp: ts })
+                        };
+                    }).sort((a, b) => a.timestamp - b.timestamp);
+                    state.messages = items;
+                    saveLocalCache();
+
+                    if (!firstLoad.messages && items.length > prevCount) {
+                        const lastMsg = items[items.length - 1];
+                        if (lastMsg && state.currentUser && lastMsg.senderRole !== state.currentUser.role) {
+                            playCuteNotificationSound();
+                            showToast(`💬 رسالة جديدة من ${lastMsg.senderName}`, 'info');
+                        }
+                    }
+                    firstLoad.messages = false;
+
+                    renderSingleChat();
+                    renderAdminChat();
+                    updateAdminUnreadBadge();
+                });
+
+            } catch (err) {
+                console.warn('Firebase init fallback:', err);
+                useCloud = false;
+                updateCloudIndicator(false);
+            }
+        }
+
+        function setActiveView(viewName) {
+            const views = ['login', 'home', 'cart', 'my-orders', 'chat', 'employee', 'admin'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('fade-up');
+            }
+
+            const bottomNav = document.getElementById('bottom-nav');
+            if (bottomNav) {
+                bottomNav.classList.toggle('hidden', viewName === 'login');
+            }
+
+            document.querySelectorAll('.bnav-btn').forEach(btn => {
+                btn.classList.remove('text-pinky-600', 'bg-pinky-50', 'font-extrabold');
+                btn.classList.add('text-pinky-400', 'font-bold');
+            });
+
+            let activeNavKey = viewName;
+            if (viewName === 'employee' || viewName === 'admin') activeNavKey = 'dashboard';
+            const activeBtn = document.querySelector(`.bnav-btn[data-nav="${activeNavKey}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-pinky-400', 'font-bold');
+                activeBtn.classList.add('text-pinky-600', 'bg-pinky-50', 'font-extrabold');
+            }
+
+            updateHeaderUI();
+            if (viewName === 'home') renderStoreProducts();
+            if (viewName === 'cart') renderCart();
+            if (viewName === 'my-orders') renderCustomerOrders();
+            if (viewName === 'chat') renderSingleChat();
+            if (viewName === 'employee') renderEmployeeDashboard();
+            if (viewName === 'admin') {
+                renderAdminProducts();
+                renderAdminOrders();
+                renderAdminEmployees();
+                renderAdminCustomers();
+                populateAdminChatTargets();
+                renderAdminChat();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHeaderUI() {
+            const badge = document.getElementById('header-user-badge');
+            const authBtnText = document.getElementById('auth-action-text');
+            const dashNavBtn = document.getElementById('bnav-dashboard');
+            const dashNavLabel = document.getElementById('bnav-dashboard-label');
+
+            if (state.currentUser) {
+                if (state.currentUser.role === 'admin') {
+                    if (badge) badge.textContent = '👑 المديرة: سعاد صلاح';
+                    if (authBtnText) authBtnText.textContent = 'خروج';
+                    if (dashNavBtn) {
+                        dashNavBtn.classList.remove('hidden');
+                        if (dashNavLabel) dashNavLabel.textContent = 'الإدارة';
+                    }
+                } else if (state.currentUser.role === 'employee') {
+                    if (badge) badge.textContent = `👩‍💼 موظف: ${state.currentUser.name}`;
+                    if (authBtnText) authBtnText.textContent = 'خروج';
+                    if (dashNavBtn) {
+                        dashNavBtn.classList.remove('hidden');
+                        if (dashNavLabel) dashNavLabel.textContent = 'شغلي';
+                    }
+                } else {
+                    if (badge) badge.textContent = `🛍️ أهلاً ${state.currentUser.name}`;
+                    if (authBtnText) authBtnText.textContent = 'خروج';
+                    if (dashNavBtn) dashNavBtn.classList.add('hidden');
+                }
+            } else {
+                if (badge) badge.textContent = 'تصفح كزائر 🐾';
+                if (authBtnText) authBtnText.textContent = 'دخول';
+                if (dashNavBtn) dashNavBtn.classList.add('hidden');
+            }
+
+            updateCartBadge();
+        }
+
+        function switchLoginRoleTab(role) {
+            document.querySelectorAll('.role-tab-btn').forEach(btn => {
+                if (btn.dataset.role === role) {
+                    btn.className = 'role-tab-btn py-2.5 rounded-full text-xs font-extrabold bg-pinky-500 text-white shadow-sm transition cursor-pointer';
+                } else {
+                    btn.className = 'role-tab-btn py-2.5 rounded-full text-xs font-extrabold text-pinky-600 hover:bg-pinky-100 transition cursor-pointer';
+                }
+            });
+
+            const custForm = document.getElementById('form-login-customer');
+            const empForm = document.getElementById('form-login-employee');
+            const adminForm = document.getElementById('form-login-admin');
+
+            if (custForm) custForm.classList.toggle('hidden', role !== 'customer');
+            if (empForm) empForm.classList.toggle('hidden', role !== 'employee');
+            if (adminForm) adminForm.classList.toggle('hidden', role !== 'admin');
+        }
+
+        async function handleCustomerLogin(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('cust-login-name');
+            const phoneInput = document.getElementById('cust-login-phone');
+            const name = (nameInput ? nameInput.value : '').trim();
+            const phone = (phoneInput ? phoneInput.value : '').trim();
+
+            if (!name || !phone) {
+                showToast('من فضلك أدخلي الاسم الثلاثي ورقم الموبايل', 'error');
+                return;
+            }
+
+            let existing = state.customers.find(c => c.phone === phone || c.name === name);
+            if (!existing) {
+                existing = {
+                    id: 'cust_' + Date.now(),
+                    name,
+                    phone,
+                    joinedAt: Date.now()
+                };
+                state.customers.push(existing);
+                await syncRecord('customers', existing);
+            } else {
+                existing.name = name;
+                existing.phone = phone;
+                await syncRecord('customers', existing);
+            }
+
+            state.currentUser = {
+                role: 'customer',
+                id: existing.id,
+                name: existing.name,
+                phone: existing.phone
+            };
+
+            showToast(`أهلاً بكِ يا ${name} في متجر 𝓼𝓸𝓼𝓴𝓪𝓪 🐾`);
+            setActiveView('home');
+        }
+
+        function handleEmployeeLogin(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('emp-login-name');
+            const codeInput = document.getElementById('emp-login-code');
+            const name = (nameInput ? nameInput.value : '').trim();
+            const code = (codeInput ? codeInput.value : '').trim();
+
+            if (!name || !code) {
+                showToast('من فضلك أدخلي الاسم الثلاثي وكود الدخول', 'error');
+                return;
+            }
+
+            let emp = state.employees.find(item => item.code === code && item.name.trim() === name);
+
+            if (!emp && code === DEFAULT_EMP_CODE) {
+                emp = {
+                    id: 'emp_' + Date.now(),
+                    name,
+                    code: DEFAULT_EMP_CODE,
+                    phone: '',
+                    active: true,
+                    ordersCount: 0,
+                    totalSales: 0
+                };
+                state.employees.push(emp);
+                syncRecord('employees', emp);
+            }
+
+            if (!emp) {
+                showToast('الاسم الثلاثي أو كود الدخول غير صحيح', 'error');
+                return;
+            }
+
+            if (emp.active === false) {
+                showToast('هذا الحساب موقوف حالياً، تواصلي مع الإدارة', 'error');
+                return;
+            }
+
+            state.currentUser = {
+                role: 'employee',
+                id: emp.id,
+                name: emp.name,
+                code: emp.code
+            };
+
+            showToast(`أهلاً بكِ يا ${emp.name} في لوحة الموظف 🐾`);
+            setActiveView('employee');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const passInput = document.getElementById('admin-login-pass');
+            const pass = (passInput ? passInput.value : '').trim();
+
+            if (pass !== ADMIN_PASSWORD) {
+                showToast('كلمة مرور المدير غير صحيحة', 'error');
+                return;
+            }
+
+            state.currentUser = {
+                role: 'admin',
+                id: 'admin_soaad',
+                name: 'سعاد صلاح'
+            };
+
+            showToast('أهلاً بكِ أستاذة سعاد صلاح في لوحة الإدارة 👑');
+            setActiveView('admin');
+        }
+
+        function handleLogout() {
+            state.currentUser = null;
+            showToast('تم تسجيل الخروج بنجاح 🐾', 'info');
+            setActiveView('login');
+        }
+
+        function renderStoreProducts() {
+            const grid = document.getElementById('store-products-grid');
+            if (!grid) return;
+
+            const searchInput = document.getElementById('store-search-input');
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+            let list = state.products.filter(p => {
+                const matchesSearch = !query ||
+                    (p.name && p.name.toLowerCase().includes(query)) ||
+                    (p.details && p.details.toLowerCase().includes(query));
+                const hasDiscount = p.discountPrice && Number(p.discountPrice) > 0 && Number(p.discountPrice) < Number(p.price);
+                if (state.storeFilter === 'discounts') {
+                    return matchesSearch && hasDiscount;
+                }
+                return matchesSearch;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-[28px] p-8 text-center border border-pinky-100">
+                        <div class="text-4xl mb-2">🐱</div>
+                        <p class="text-sm font-bold text-pinky-600">لا توجد منتجات مطابقة حالياً</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(prod => {
+                const hasDiscount = prod.discountPrice && Number(prod.discountPrice) > 0 && Number(prod.discountPrice) < Number(prod.price);
+                const finalPrice = hasDiscount ? Number(prod.discountPrice) : Number(prod.price);
+                const discountPercent = hasDiscount ? Math.round(((Number(prod.price) - finalPrice) / Number(prod.price)) * 100) : 0;
+
+                return `
+                    <div class="bg-white rounded-[26px] border border-pinky-100 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="relative h-48 bg-pinky-50 overflow-hidden">
+                            <img src="${prod.imageUrl}" alt="${prod.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/500x360/FFE4EE/E84A7F?text=soskaa+🐾'">
+                            ${hasDiscount ? `<span class="absolute top-3 right-3 bg-rose-500 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow">خصم ${discountPercent}% 🔥</span>` : ''}
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <h3 class="font-extrabold text-base text-pinky-700">${prod.name}</h3>
+                                <p class="text-xs text-pinky-500/90 mt-1 leading-relaxed line-clamp-2">${prod.details || ''}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-pinky-50">
+                                <div>
+                                    <span class="text-base font-extrabold text-pinky-600">${finalPrice} ج.م</span>
+                                    ${hasDiscount ? `<span class="text-xs text-gray-400 line-through mr-1.5">${prod.price} ج.م</span>` : ''}
+                                </div>
+                                <button type="button" data-add-cart="${prod.id}" class="add-to-cart-btn cat-btn px-4 py-2 bg-pinky-500 text-white text-xs font-extrabold shadow-sm flex items-center gap-1">
+                                    <span>أضيفي للسلة</span>
+                                    <span>🐾</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToCart(productId) {
+            const prod = state.products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const hasDiscount = prod.discountPrice && Number(prod.discountPrice) > 0 && Number(prod.discountPrice) < Number(prod.price);
+            const unitPrice = hasDiscount ? Number(prod.discountPrice) : Number(prod.price);
+
+            const existing = state.cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({
+                    productId: prod.id,
+                    name: prod.name,
+                    price: unitPrice,
+                    imageUrl: prod.imageUrl,
+                    qty: 1
+                });
+            }
+
+            saveLocalCache();
+            updateCartBadge();
+            showToast(`تمت إضافة "${prod.name}" للسلة 🐾`);
+        }
+
+        function updateCartBadge() {
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-count-badge');
+            const dot = document.getElementById('bnav-cart-dot');
+            if (badge) badge.textContent = totalQty;
+            if (dot) dot.classList.toggle('hidden', totalQty === 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const checkoutBox = document.getElementById('cart-checkout-box');
+            const totalEl = document.getElementById('cart-total-price');
+            if (!container) return;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-[28px] p-8 text-center border border-pinky-100">
+                        <div class="text-4xl mb-2">🛍️</div>
+                        <p class="text-sm font-bold text-pinky-600">سلتك فارغة حالياً</p>
+                        <p class="text-xs text-pinky-400 mt-1">اختاري المنتجات التي تعجبك من المتجر وأضيفيها هنا 🐾</p>
+                    </div>
+                `;
+                if (checkoutBox) checkoutBox.classList.add('hidden');
+                return;
+            }
+
+            if (checkoutBox) checkoutBox.classList.remove('hidden');
+
+            let total = 0;
+            container.innerHTML = state.cart.map((item, idx) => {
+                const lineTotal = item.price * item.qty;
+                total += lineTotal;
+                return `
+                    <div class="bg-white rounded-3xl p-3.5 border border-pinky-100 flex items-center justify-between gap-3 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <img src="${item.imageUrl}" alt="${item.name}" class="w-16 h-16 rounded-2xl object-cover bg-pinky-50">
+                            <div>
+                                <h4 class="font-extrabold text-sm text-pinky-700">${item.name}</h4>
+                                <span class="text-xs font-bold text-pinky-500">${item.price} ج.م × ${item.qty} = <b>${lineTotal} ج.م</b></span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-cart-idx="${idx}" data-delta="-1" class="cart-qty-btn w-7 h-7 rounded-full bg-pinky-100 text-pinky-700 font-bold text-xs cursor-pointer">-</button>
+                            <span class="text-xs font-extrabold px-1">${item.qty}</span>
+                            <button type="button" data-cart-idx="${idx}" data-delta="1" class="cart-qty-btn w-7 h-7 rounded-full bg-pinky-100 text-pinky-700 font-bold text-xs cursor-pointer">+</button>
+                            <button type="button" data-cart-idx="${idx}" data-delta="remove" class="cart-qty-btn w-7 h-7 rounded-full bg-rose-50 text-rose-500 font-bold text-xs cursor-pointer mr-1">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (totalEl) totalEl.textContent = `${total} ج.م`;
+        }
+
+        async function submitCustomerOrder() {
+            if (state.cart.length === 0) return;
+
+            if (!state.currentUser || state.currentUser.role !== 'customer') {
+                const guestName = prompt('من فضلك أدخلي اسمك الثلاثي لإتمام الطلب:') || '';
+                const guestPhone = prompt('من فضلك أدخلي رقم الموبايل:') || '';
+                if (!guestName.trim() || !guestPhone.trim()) {
+                    showToast('يجب إدخال الاسم الثلاثي ورقم الموبايل لإرسال الطلب', 'error');
+                    return;
+                }
+                let cust = state.customers.find(c => c.phone === guestPhone.trim());
+                if (!cust) {
+                    cust = { id: 'cust_' + Date.now(), name: guestName.trim(), phone: guestPhone.trim(), joinedAt: Date.now() };
+                    state.customers.push(cust);
+                    await syncRecord('customers', cust);
+                }
+                state.currentUser = { role: 'customer', id: cust.id, name: cust.name, phone: cust.phone };
+                updateHeaderUI();
+            }
+
+            const addressInput = document.getElementById('checkout-address');
+            const notesInput = document.getElementById('checkout-notes');
+            const address = (addressInput ? addressInput.value : '').trim();
+            const notes = (notesInput ? notesInput.value : '').trim();
+
+            if (!address) {
+                showToast('من فضلك أدخلي عنوان التوصيل بالتفصيل', 'error');
+                return;
+            }
+
+            const total = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const nowTs = Date.now();
+            const order = {
+                id: 'ord_' + nowTs,
+                customerId: state.currentUser.id,
+                customerName: state.currentUser.name,
+                customerPhone: state.currentUser.phone,
+                address,
+                notes,
+                items: [...state.cart],
+                total,
+                status: 'قيد المراجعة',
+                confirmedBy: null,
+                createdAt: nowTs,
+                dateText: formatChatClock(nowTs)
+            };
+
+            state.orders.unshift(order);
+            state.cart = [];
+            if (addressInput) addressInput.value = '';
+            if (notesInput) notesInput.value = '';
+
+            await syncRecord('orders', order);
+            saveLocalCache();
+            updateCartBadge();
+            showToast('🎉 تم إرسال طلبك بنجاح! سنقوم بتأكيده قريباً 🐾');
+            setActiveView('my-orders');
+        }
+
+        function renderCustomerOrders() {
+            const listEl = document.getElementById('customer-orders-list');
+            if (!listEl) return;
+
+            const myOrders = state.currentUser && state.currentUser.role === 'customer'
+                ? state.orders.filter(o => o.customerId === state.currentUser.id || o.customerPhone === state.currentUser.phone)
+                : [];
+
+            if (myOrders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-[28px] p-8 text-center border border-pinky-100">
+                        <div class="text-4xl mb-2">📦</div>
+                        <p class="text-sm font-bold text-pinky-600">لا توجد طلبات مسجلة لكِ حتى الآن</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = myOrders.map(ord => {
+                const isConfirmed = ord.status === 'تم التأكيد';
+                const statusBadge = isConfirmed
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : (ord.status === 'ملغي' ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-700');
+
+                return `
+                    <div class="bg-white rounded-[24px] p-4 border border-pinky-100 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-pinky-700">طلب #${ord.id.slice(-6)}</span>
+                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full ${statusBadge}">${ord.status}</span>
+                        </div>
+                        <p class="text-xs text-pinky-500">العنوان: ${ord.address}</p>
+                        <div class="bg-pinky-50 rounded-2xl p-2.5 text-xs space-y-1">
+                            ${(ord.items || []).map(i => `<div class="flex justify-between"><span>• ${i.name} (×${i.qty})</span><b>${i.price * i.qty} ج.م</b></div>`).join('')}
+                        </div>
+                        <div class="flex items-center justify-between pt-1 text-xs">
+                            <span class="text-pinky-400">${ord.dateText || ''}</span>
+                            <span class="font-extrabold text-pinky-600 text-sm">الإجمالي: ${ord.total} ج.م</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getSingleChatPartner() {
+            if (!state.currentUser) return null;
+            if (state.currentUser.role === 'employee') {
+                return {
+                    threadId: `emp_admin_${state.currentUser.id}`,
+                    title: 'شات خاص مع المديرة (سعاد صلاح) 👑',
+                    subtitle: 'تواصل مباشر ومستقل بينك وبين الإدارة 🐾'
+                };
+            }
+            if (state.currentUser.role === 'customer') {
+                return {
+                    threadId: `cust_admin_${state.currentUser.id}`,
+                    title: 'شات متجر 𝓼𝓸𝓼𝓴𝓪𝓪 🐱',
+                    subtitle: 'تواصلي معنا لأي استفسار أو طلب خاص 🐾'
+                };
+            }
+            return null;
+        }
+
+        function renderSingleChat() {
+            const box = document.getElementById('single-chat-messages');
+            const titleEl = document.getElementById('single-chat-title');
+            const subEl = document.getElementById('single-chat-subtitle');
+            if (!box) return;
+
+            if (!state.currentUser) {
+                if (titleEl) titleEl.textContent = 'محادثة متجر 𝓼𝓸𝓼𝓴𝓪𝓪';
+                if (subEl) subEl.textContent = 'سجلي دخولك لبدء المحادثة 🐾';
+                box.innerHTML = `
+                    <div class="text-center py-10 space-y-3">
+                        <p class="text-xs font-bold text-pinky-600">من فضلك سجلي دخولك أولاً لفتح الشات</p>
+                        <button type="button" id="chat-goto-login-btn" class="cat-btn px-5 py-2 bg-pinky-500 text-white text-xs font-extrabold">تسجيل الدخول 🐾</button>
+                    </div>
+                `;
+                const goBtn = document.getElementById('chat-goto-login-btn');
+                if (goBtn) goBtn.addEventListener('click', () => setActiveView('login'));
+                return;
+            }
+
+            if (state.currentUser.role === 'admin') {
+                setActiveView('admin');
+                switchAdminSection('chats');
+                return;
+            }
+
+            const partner = getSingleChatPartner();
+            if (!partner) return;
+
+            if (titleEl) titleEl.textContent = partner.title;
+            if (subEl) subEl.textContent = partner.subtitle;
+
+            const msgs = state.messages.filter(m => m.threadId === partner.threadId);
+            if (msgs.length === 0) {
+                box.innerHTML = `<div class="text-center text-xs text-pinky-400 py-10">ابدئي المحادثة الآن بإرسال أول رسالة 🐾</div>`;
+                return;
+            }
+
+            box.innerHTML = msgs.map(m => {
+                const isMine = m.senderId === state.currentUser.id;
+                const msgClock = resolveMessageTime(m);
+                return `
+                    <div class="flex flex-col ${isMine ? 'items-start' : 'items-end'}">
+                        <div class="max-w-[80%] px-4 py-2.5 rounded-3xl text-xs leading-relaxed shadow-sm ${isMine ? 'bg-pinky-500 text-white rounded-br-sm' : 'bg-white text-pinky-800 border border-pinky-100 rounded-bl-sm'}">
+                            <div class="font-extrabold text-[10px] opacity-80 mb-0.5">${m.senderName}</div>
+                            <div>${m.text}</div>
+                        </div>
+                        <span class="text-[10px] text-pinky-400 mt-1 px-1">${msgClock}</span>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function sendSingleChatMessage(e) {
+            e.preventDefault();
+            if (!state.currentUser) {
+                showToast('سجلي دخولك أولاً لإرسال الرسائل', 'error');
+                return;
+            }
+            const input = document.getElementById('single-chat-input');
+            const text = (input ? input.value : '').trim();
+            if (!text) return;
+
+            const partner = getSingleChatPartner();
+            if (!partner) return;
+
+            const nowTs = Date.now();
+            const msg = {
+                id: 'msg_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+                threadId: partner.threadId,
+                senderId: state.currentUser.id,
+                senderName: state.currentUser.name,
+                senderRole: state.currentUser.role,
+                text,
+                timestamp: nowTs,
+                time: formatChatClock(nowTs)
+            };
+
+            state.messages.push(msg);
+            if (input) input.value = '';
+            await syncRecord('messages', msg);
+            renderSingleChat();
+        }
+
+        function renderEmployeeDashboard() {
+            if (!state.currentUser || state.currentUser.role !== 'employee') return;
+
+            const empRecord = state.employees.find(e => e.id === state.currentUser.id) || state.currentUser;
+            const nameEl = document.getElementById('emp-dash-name');
+            const ordersCountEl = document.getElementById('emp-dash-orders-count');
+            const salesTotalEl = document.getElementById('emp-dash-sales-total');
+
+            const confirmedByMe = state.orders.filter(o => o.status === 'تم التأكيد' && o.confirmedById === empRecord.id);
+            const calcOrders = confirmedByMe.length > 0 ? confirmedByMe.length : (empRecord.ordersCount || 0);
+            const calcSales = confirmedByMe.length > 0
+                ? confirmedByMe.reduce((sum, o) => sum + Number(o.total || 0), 0)
+                : (empRecord.totalSales || 0);
+
+            if (nameEl) nameEl.textContent = empRecord.name;
+            if (ordersCountEl) ordersCountEl.textContent = calcOrders;
+            if (salesTotalEl) salesTotalEl.textContent = `${calcSales} ج.م`;
+
+            const container = document.getElementById('emp-orders-container');
+            if (!container) return;
+
+            if (state.orders.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-[24px] p-6 text-center text-xs font-bold text-pinky-500 border border-pinky-100">لا توجد طلبات حالياً 🐾</div>`;
+                return;
+            }
+
+            container.innerHTML = state.orders.map(ord => {
+                const isConfirmed = ord.status === 'تم التأكيد';
+                return `
+                    <div class="bg-white rounded-[24px] p-4 border border-pinky-100 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-extrabold text-sm text-pinky-700">${ord.customerName}</span>
+                                <span class="block text-xs text-pinky-500">📱 ${ord.customerPhone}</span>
+                            </div>
+                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full ${isConfirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${ord.status}</span>
+                        </div>
+                        <p class="text-xs text-pinky-600">📍 ${ord.address}</p>
+                        <div class="bg-pinky-50 rounded-2xl p-2.5 text-xs space-y-1">
+                            ${(ord.items || []).map(i => `<div>• ${i.name} (×${i.qty}) — ${i.price * i.qty} ج.م</div>`).join('')}
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-pinky-50">
+                            <span class="font-extrabold text-sm text-pinky-600">الإجمالي: ${ord.total} ج.م</span>
+                            ${!isConfirmed ? `
+                                <button type="button" data-confirm-order="${ord.id}" class="confirm-order-btn cat-btn px-4 py-2 bg-emerald-500 text-white text-xs font-extrabold shadow-sm">
+                                    تأكيد الأوردر ✓
+                                </button>
+                            ` : `<span class="text-[11px] font-bold text-emerald-600">تم التأكيد بواسطة: ${ord.confirmedBy || 'الإدارة'}</span>`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function confirmOrder(orderId) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord || ord.status === 'تم التأكيد') return;
+
+            ord.status = 'تم التأكيد';
+            const confirmerName = state.currentUser ? state.currentUser.name : 'الإدارة';
+            const confirmerId = state.currentUser ? state.currentUser.id : 'admin';
+            ord.confirmedBy = confirmerName;
+            ord.confirmedById = confirmerId;
+
+            if (state.currentUser && state.currentUser.role === 'employee') {
+                const emp = state.employees.find(e => e.id === state.currentUser.id);
+                if (emp) {
+                    emp.ordersCount = (emp.ordersCount || 0) + 1;
+                    emp.totalSales = (emp.totalSales || 0) + Number(ord.total || 0);
+                    await syncRecord('employees', emp);
+                }
+            }
+
+            await syncRecord('orders', ord);
+            showToast(`✅ تم تأكيد الطلب #${ord.id.slice(-6)} بنجاح 🐾`);
+            renderAdminOrders();
+            renderEmployeeDashboard();
+            renderCustomerOrders();
+        }
+
+        function switchAdminSection(sec) {
+            const sections = ['products', 'orders', 'employees', 'customers', 'chats'];
+            sections.forEach(s => {
+                const el = document.getElementById(`admin-sec-${s}`);
+                if (el) el.classList.toggle('hidden', s !== sec);
+            });
+
+            document.querySelectorAll('.admin-menu-btn').forEach(btn => {
+                if (btn.dataset.section === sec) {
+                    btn.className = 'admin-menu-btn w-full p-3.5 rounded-full bg-pinky-500 text-white font-extrabold text-xs flex items-center justify-between px-5 shadow-sm transition cursor-pointer';
+                } else {
+                    btn.className = 'admin-menu-btn w-full p-3.5 rounded-full bg-pinky-50 text-pinky-700 hover:bg-pinky-100 font-extrabold text-xs flex items-center justify-between px-5 transition cursor-pointer';
+                }
+            });
+
+            if (sec === 'chats') {
+                populateAdminChatTargets();
+                renderAdminChat();
+            }
+        }
+
+        function updateProductImagePreview() {
+            const urlInput = document.getElementById('prod-image-url');
+            const previewBox = document.getElementById('prod-image-preview-box');
+            const previewImg = document.getElementById('prod-image-preview');
+            const val = (urlInput ? urlInput.value : '').trim();
+
+            if (!val) {
+                if (previewBox) previewBox.classList.add('hidden');
+                return;
+            }
+            if (previewImg) previewImg.src = val;
+            if (previewBox) previewBox.classList.remove('hidden');
+        }
+
+        function handleProductImageFileUpload(e) {
+            const file = e.target && e.target.files ? e.target.files[0] : null;
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('من فضلك اختاري ملف صورة صالح', 'error');
+                e.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxDim) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else if (h >= w && h > maxDim) {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    let quality = 0.82;
+                    let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    while (dataUrl.length > MAX_FIRESTORE_IMAGE_CHARS && quality > 0.35) {
+                        quality -= 0.12;
+                        dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    }
+
+                    const urlInput = document.getElementById('prod-image-url');
+                    if (urlInput) {
+                        urlInput.value = dataUrl;
+                    }
+                    updateProductImagePreview();
+                    showToast('تم رفع الصورة وتجهيزها للمنتج بنجاح 📷🐾');
+                };
+                img.onerror = () => {
+                    showToast('تعذر قراءة الصورة المختارة', 'error');
+                };
+                img.src = ev.target.result;
+            };
+            reader.onerror = () => {
+                showToast('حدث خطأ أثناء قراءة الملف من الجهاز', 'error');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handleAddProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('prod-name').value.trim();
+            const details = document.getElementById('prod-details').value.trim();
+            const price = Number(document.getElementById('prod-price').value);
+            const discRaw = document.getElementById('prod-discount-price').value.trim();
+            const discountPrice = discRaw ? Number(discRaw) : null;
+            const imageUrl = document.getElementById('prod-image-url').value.trim();
+
+            if (!name || !price || !imageUrl) {
+                showToast('من فضلك أدخلي اسم المنتج والسعر والصورة', 'error');
+                return;
+            }
+
+            const newProd = {
+                id: 'prod_' + Date.now(),
+                name,
+                details,
+                price,
+                discountPrice: discountPrice && discountPrice > 0 ? discountPrice : null,
+                imageUrl
+            };
+
+            state.products.unshift(newProd);
+            await syncRecord('products', newProd);
+
+            e.target.reset();
+            const fileInput = document.getElementById('prod-image-file');
+            if (fileInput) fileInput.value = '';
+            const previewBox = document.getElementById('prod-image-preview-box');
+            if (previewBox) previewBox.classList.add('hidden');
+
+            showToast('✨ تم رفع ونشر المنتج بنجاح في المتجر 🐾');
+            renderAdminProducts();
+            renderStoreProducts();
+        }
+
+        function renderAdminProducts() {
+            const listEl = document.getElementById('admin-products-list');
+            if (!listEl) return;
+
+            if (state.products.length === 0) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-pinky-400">لا توجد منتجات مضافة حالياً</div>`;
+                return;
+            }
+
+            listEl.innerHTML = state.products.map(p => {
+                const hasDisc = p.discountPrice && Number(p.discountPrice) > 0 && Number(p.discountPrice) < Number(p.price);
+                return `
+                    <div class="bg-white rounded-3xl p-3.5 border border-pinky-100 flex items-center justify-between gap-3 shadow-sm">
+                        <div class="flex items-center gap-3">
+                            <img src="${p.imageUrl}" alt="${p.name}" class="w-16 h-16 rounded-2xl object-cover bg-pinky-50" onerror="this.src='https://placehold.co/150x150/FFE4EE/E84A7F?text=🐾'">
+                            <div>
+                                <h4 class="font-extrabold text-sm text-pinky-700">${p.name}</h4>
+                                <p class="text-[11px] text-pinky-500 line-clamp-1">${p.details || ''}</p>
+                                <div class="text-xs font-bold mt-1">
+                                    ${hasDisc
+                                        ? `<span class="text-rose-500 font-extrabold">${p.discountPrice} ج.م</span> <span class="line-through text-gray-400 mr-1">${p.price} ج.م</span>`
+                                        : `<span class="text-pinky-600 font-extrabold">${p.price} ج.م</span>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <button type="button" data-edit-disc="${p.id}" class="edit-disc-btn px-3 py-1.5 rounded-full bg-pinky-100 text-pinky-700 text-[11px] font-extrabold hover:bg-pinky-200 cursor-pointer">
+                                🏷️ خصم
+                            </button>
+                            <button type="button" data-del-prod="${p.id}" class="del-prod-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-500 text-[11px] font-extrabold hover:bg-rose-100 cursor-pointer">
+                                🗑️ حذف
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openEditDiscountModal(prodId) {
+            const p = state.products.find(item => item.id === prodId);
+            if (!p) return;
+            document.getElementById('edit-disc-prod-id').value = p.id;
+            document.getElementById('edit-disc-prod-name').textContent = `المنتج: ${p.name}`;
+            document.getElementById('edit-disc-base-price').value = p.price;
+            document.getElementById('edit-disc-new-price').value = p.discountPrice || '';
+            openModal('modal-edit-discount');
+        }
+
+        async function handleSaveDiscount(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-disc-prod-id').value;
+            const basePrice = Number(document.getElementById('edit-disc-base-price').value);
+            const discRaw = document.getElementById('edit-disc-new-price').value.trim();
+            const newDisc = discRaw ? Number(discRaw) : null;
+
+            const prod = state.products.find(item => item.id === id);
+            if (!prod) return;
+
+            prod.price = basePrice;
+            prod.discountPrice = newDisc && newDisc > 0 ? newDisc : null;
+
+            await syncRecord('products', prod);
+            closeModal('modal-edit-discount');
+            showToast('تم تحديث السعر والخصم بنجاح 🏷️🐾');
+            renderAdminProducts();
+            renderStoreProducts();
+        }
+
+        async function deleteProduct(prodId) {
+            if (!confirm('هل أنتِ متأكدة من حذف هذا المنتج؟')) return;
+            state.products = state.products.filter(p => p.id !== prodId);
+            await removeRecord('products', prodId);
+            showToast('تم حذف المنتج بنجاح 🗑️');
+            renderAdminProducts();
+            renderStoreProducts();
+        }
+
+        function renderAdminOrders() {
+            const listEl = document.getElementById('admin-orders-list');
+            const badgeEl = document.getElementById('admin-pending-orders-badge');
+
+            const pendingCount = state.orders.filter(o => o.status !== 'تم التأكيد' && o.status !== 'ملغي').length;
+            if (badgeEl) badgeEl.textContent = pendingCount;
+
+            if (!listEl) return;
+            if (state.orders.length === 0) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-pinky-400">لا توجد طلبات من العملاء حتى الآن</div>`;
+                return;
+            }
+
+            listEl.innerHTML = state.orders.map(ord => {
+                const isConfirmed = ord.status === 'تم التأكيد';
+                return `
+                    <div class="bg-white rounded-[24px] p-4 border border-pinky-100 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-extrabold text-sm text-pinky-700">${ord.customerName}</span>
+                                <span class="text-xs text-pinky-500 block">📱 ${ord.customerPhone} • 📍 ${ord.address}</span>
+                            </div>
+                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full ${isConfirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${ord.status}</span>
+                        </div>
+                        <div class="bg-pinky-50 rounded-2xl p-2.5 text-xs space-y-1">
+                            ${(ord.items || []).map(i => `<div class="flex justify-between"><span>• ${i.name} (×${i.qty})</span><b>${i.price * i.qty} ج.م</b></div>`).join('')}
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-pinky-50">
+                            <span class="font-extrabold text-sm text-pinky-600">الإجمالي: ${ord.total} ج.م</span>
+                            <div class="flex items-center gap-2">
+                                ${!isConfirmed ? `
+                                    <button type="button" data-confirm-order="${ord.id}" class="confirm-order-btn cat-btn px-4 py-1.5 bg-emerald-500 text-white text-xs font-extrabold">
+                                        تأكيد الطلب ✓
+                                    </button>
+                                ` : `<span class="text-[11px] font-bold text-emerald-600">مؤكد (${ord.confirmedBy || 'الإدارة'})</span>`}
+                                <button type="button" data-del-order="${ord.id}" class="del-order-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-500 text-xs font-bold cursor-pointer">حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function deleteOrder(orderId) {
+            if (!confirm('حذف هذا الطلب؟')) return;
+            state.orders = state.orders.filter(o => o.id !== orderId);
+            await removeRecord('orders', orderId);
+            showToast('تم حذف الطلب');
+            renderAdminOrders();
+            renderCustomerOrders();
+        }
+
+        function renderAdminEmployees() {
+            const listEl = document.getElementById('admin-employees-list');
+            const countBadge = document.getElementById('admin-emp-count-badge');
+            if (countBadge) countBadge.textContent = state.employees.length;
+            if (!listEl) return;
+
+            if (state.employees.length === 0) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-pinky-400">لم تتم إضافة موظفين بعد. اضغطي على "+ إضافة موظف" 🐾</div>`;
+                return;
+            }
+
+            listEl.innerHTML = state.employees.map(emp => {
+                const confirmedOrders = state.orders.filter(o => o.status === 'تم التأكيد' && o.confirmedById === emp.id);
+                const ordersCount = confirmedOrders.length > 0 ? confirmedOrders.length : (emp.ordersCount || 0);
+                const totalSales = confirmedOrders.length > 0
+                    ? confirmedOrders.reduce((s, o) => s + Number(o.total || 0), 0)
+                    : (emp.totalSales || 0);
+                const isActive = emp.active !== false;
+
+                return `
+                    <div class="bg-white rounded-[24px] p-4 border border-pinky-100 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-extrabold text-sm text-pinky-700">${emp.name}</h4>
+                                <p class="text-xs text-pinky-500">🔑 الكود: <b class="text-pinky-700">${emp.code}</b> ${emp.phone ? `• 📱 ${emp.phone}` : ''}</p>
+                            </div>
+                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full ${isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">
+                                ${isActive ? 'نشط' : 'موقوف'}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 bg-pinky-50 rounded-2xl p-2.5 text-center text-xs">
+                            <div>
+                                <span class="text-pinky-400 block text-[11px]">الأوردرات المنجزة</span>
+                                <b class="text-pinky-700 text-sm">${ordersCount}</b>
+                            </div>
+                            <div>
+                                <span class="text-pinky-400 block text-[11px]">إجمالي المبيعات</span>
+                                <b class="text-pinky-700 text-sm">${totalSales} ج.م</b>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <button type="button" data-chat-emp="${emp.id}" class="chat-emp-btn cat-btn px-3.5 py-1.5 bg-pinky-500 text-white text-[11px] font-extrabold">
+                                💬 شات خاص
+                            </button>
+                            <button type="button" data-edit-emp-code="${emp.id}" class="edit-emp-code-btn px-3.5 py-1.5 rounded-full bg-pinky-100 text-pinky-700 text-[11px] font-extrabold cursor-pointer">
+                                🔑 تغيير الكود
+                            </button>
+                            <button type="button" data-toggle-emp="${emp.id}" class="toggle-emp-btn px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-extrabold cursor-pointer">
+                                ${isActive ? '⏸️ إيقاف الحساب' : '▶️ تفعيل الحساب'}
+                            </button>
+                            <button type="button" data-del-emp="${emp.id}" class="del-emp-btn px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-500 text-[11px] font-extrabold cursor-pointer">
+                                🗑️ حذف
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleCreateEmployee(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-emp-name').value.trim();
+            const code = document.getElementById('new-emp-code').value.trim();
+            const phone = document.getElementById('new-emp-phone').value.trim();
+
+            if (!name || !code) {
+                showToast('من فضلك أدخلي اسم الموظف وكود الدخول', 'error');
+                return;
+            }
+
+            const newEmp = {
+                id: 'emp_' + Date.now(),
+                name,
+                code,
+                phone,
+                active: true,
+                ordersCount: 0,
+                totalSales: 0
+            };
+
+            state.employees.push(newEmp);
+            await syncRecord('employees', newEmp);
+
+            e.target.reset();
+            closeModal('modal-add-employee');
+            showToast(`تم إنشاء حساب الموظف "${name}" بنجاح 🐾`);
+            renderAdminEmployees();
+            populateAdminChatTargets();
+        }
+
+        function openEditEmployeeCode(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            document.getElementById('edit-code-emp-id').value = emp.id;
+            document.getElementById('edit-code-emp-label').textContent = `الموظف: ${emp.name} (الكود الحالي: ${emp.code})`;
+            document.getElementById('edit-code-new-val').value = emp.code;
+            openModal('modal-edit-emp-code');
+        }
+
+        async function handleSaveEmployeeCode(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-code-emp-id').value;
+            const newCode = document.getElementById('edit-code-new-val').value.trim();
+            if (!newCode) return;
+
+            const emp = state.employees.find(item => item.id === id);
+            if (!emp) return;
+
+            emp.code = newCode;
+            await syncRecord('employees', emp);
+            closeModal('modal-edit-emp-code');
+            showToast('تم تغيير كود الموظف بنجاح 🔑');
+            renderAdminEmployees();
+        }
+
+        async function toggleEmployeeActive(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            emp.active = emp.active === false ? true : false;
+            await syncRecord('employees', emp);
+            showToast(emp.active ? 'تم تفعيل حساب الموظف' : 'تم إيقاف حساب الموظف');
+            renderAdminEmployees();
+        }
+
+        async function deleteEmployee(empId) {
+            if (!confirm('هل أنتِ متأكدة من حذف هذا الموظف؟')) return;
+            state.employees = state.employees.filter(e => e.id !== empId);
+            await removeRecord('employees', empId);
+            showToast('تم حذف الموظف بنجاح');
+            renderAdminEmployees();
+            populateAdminChatTargets();
+        }
+
+        function renderAdminCustomers() {
+            const listEl = document.getElementById('admin-customers-list');
+            const badge = document.getElementById('admin-cust-count-badge');
+            if (badge) badge.textContent = state.customers.length;
+            if (!listEl) return;
+
+            if (state.customers.length === 0) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-pinky-400">لا يوجد عملاء مسجلون حتى الآن</div>`;
+                return;
+            }
+
+            listEl.innerHTML = state.customers.map(c => `
+                <div class="bg-white rounded-3xl p-4 border border-pinky-100 flex items-center justify-between gap-3 shadow-sm">
+                    <div>
+                        <h4 class="font-extrabold text-sm text-pinky-700">${c.name}</h4>
+                        <p class="text-xs text-pinky-500">📱 ${c.phone}</p>
+                    </div>
+                    <button type="button" data-chat-cust="${c.id}" class="chat-cust-btn cat-btn px-4 py-2 bg-pinky-500 text-white text-xs font-extrabold">
+                        💬 شات
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function populateAdminChatTargets() {
+            const select = document.getElementById('admin-chat-target-select');
+            if (!select) return;
+
+            const prevVal = state.adminChatTargetId || select.value;
+            let html = `<option value="">-- اختاري موظف أو عميل لبدء الشات --</option>`;
+
+            if (state.employees.length > 0) {
+                html += `<optgroup label="👩‍💼 الموظفون">`;
+                state.employees.forEach(emp => {
+                    const tid = `emp_admin_${emp.id}`;
+                    html += `<option value="${tid}">${emp.name} (موظف)</option>`;
+                });
+                html += `</optgroup>`;
+            }
+
+            if (state.customers.length > 0) {
+                html += `<optgroup label="🛍️ العملاء">`;
+                state.customers.forEach(cust => {
+                    const tid = `cust_admin_${cust.id}`;
+                    html += `<option value="${tid}">${cust.name} — ${cust.phone}</option>`;
+                });
+                html += `</optgroup>`;
+            }
+
+            select.innerHTML = html;
+            if (prevVal) {
+                select.value = prevVal;
+                state.adminChatTargetId = prevVal;
+            }
+        }
+
+        function updateAdminUnreadBadge() {
+            const badge = document.getElementById('admin-unread-chats-badge');
+            if (!badge) return;
+            const incoming = state.messages.filter(m => m.senderRole !== 'admin').length;
+            if (incoming > 0) {
+                badge.textContent = `${incoming} رسالة`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderAdminChat() {
+            const box = document.getElementById('admin-chat-messages');
+            if (!box) return;
+
+            const targetId = state.adminChatTargetId;
+            if (!targetId) {
+                box.innerHTML = `<div class="text-center text-xs text-pinky-400 py-10">اختاري موظفاً أو عميلاً من القائمة بالأعلى لعرض المحادثة الخاصة 🐾</div>`;
+                return;
+            }
+
+            const msgs = state.messages.filter(m => m.threadId === targetId);
+            if (msgs.length === 0) {
+                box.innerHTML = `<div class="text-center text-xs text-pinky-400 py-10">لا توجد رسائل بعد في هذه المحادثة. ابدئي بالكتابة الآن 🐾</div>`;
+                return;
+            }
+
+            box.innerHTML = msgs.map(m => {
+                const isAdmin = m.senderRole === 'admin';
+                const msgClock = resolveMessageTime(m);
+                return `
+                    <div class="flex flex-col ${isAdmin ? 'items-start' : 'items-end'}">
+                        <div class="max-w-[80%] px-4 py-2.5 rounded-3xl text-xs leading-relaxed shadow-sm ${isAdmin ? 'bg-pinky-500 text-white rounded-br-sm' : 'bg-white text-pinky-800 border border-pinky-100 rounded-bl-sm'}">
+                            <div class="font-extrabold text-[10px] opacity-80 mb-0.5">${m.senderName}</div>
+                            <div>${m.text}</div>
+                        </div>
+                        <span class="text-[10px] text-pinky-400 mt-1 px-1">${msgClock}</span>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function sendAdminChatMessage(e) {
+            e.preventDefault();
+            const targetId = state.adminChatTargetId;
+            if (!targetId) {
+                showToast('اختاري موظفاً أو عميلاً أولاً من القائمة', 'error');
+                return;
+            }
+            const input = document.getElementById('admin-chat-input');
+            const text = (input ? input.value : '').trim();
+            if (!text) return;
+
+            const nowTs = Date.now();
+            const msg = {
+                id: 'msg_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+                threadId: targetId,
+                senderId: 'admin_soaad',
+                senderName: 'سعاد صلاح (المديرة)',
+                senderRole: 'admin',
+                text,
+                timestamp: nowTs,
+                time: formatChatClock(nowTs)
+            };
+
+            state.messages.push(msg);
+            if (input) input.value = '';
+            await syncRecord('messages', msg);
+            renderAdminChat();
+        }
+
+        function bindAllEvents() {
+            const logoBtn = document.getElementById('brand-logo-btn');
+            if (logoBtn) {
+                logoBtn.addEventListener('click', () => {
+                    if (state.currentUser) setActiveView('home');
+                    else setActiveView('login');
+                });
+            }
+
+            const topCartBtn = document.getElementById('top-cart-btn');
+            if (topCartBtn) topCartBtn.addEventListener('click', () => setActiveView('cart'));
+
+            const authActionBtn = document.getElementById('auth-action-btn');
+            if (authActionBtn) {
+                authActionBtn.addEventListener('click', () => {
+                    if (state.currentUser) handleLogout();
+                    else setActiveView('login');
+                });
+            }
+
+            const cloudBtn = document.getElementById('top-cloud-btn');
+            if (cloudBtn) {
+                cloudBtn.addEventListener('click', () => {
+                    const cfg = getFirebaseConfig();
+                    const inp = document.getElementById('firebase-config-input');
+                    if (inp) inp.value = cfg ? JSON.stringify(cfg, null, 2) : '';
+                    openModal('modal-firebase');
+                });
+            }
+
+            document.querySelectorAll('.close-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modalId = btn.dataset.closeModal;
+                    if (modalId) closeModal(modalId);
+                });
+            });
+
+            const saveFbBtn = document.getElementById('btn-save-firebase');
+            if (saveFbBtn) {
+                saveFbBtn.addEventListener('click', async () => {
+                    const raw = document.getElementById('firebase-config-input').value.trim();
+                    if (!raw) {
+                        showToast('الصقي كود firebaseConfig أولاً', 'error');
+                        return;
+                    }
+                    try {
+                        let jsonStr = raw;
+                        const match = raw.match(/\{[\s\S]*\}/);
+                        if (match) {
+                            jsonStr = match[0]
+                                .replace(/(\w+)\s*:/g, '"$1":')
+                                .replace(/'/g, '"')
+                                .replace(/,\s*}/g, '}');
+                        }
+                        const parsed = JSON.parse(jsonStr);
+                        if (!parsed.apiKey || !parsed.projectId) {
+                            showToast('تأكدي من وجود apiKey و projectId داخل الكود', 'error');
+                            return;
+                        }
+                        localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed));
+                        closeModal('modal-firebase');
+                        showToast('تم حفظ إعدادات Firebase وجاري الاتصال ☁️🐾');
+                        await initFirebaseRealtime();
+                    } catch (err) {
+                        showToast('صيغة الكود غير صحيحة، تأكدي من نسخ البيانات بشكل سليم', 'error');
+                    }
+                });
+            }
+
+            const clearFbBtn = document.getElementById('btn-clear-firebase');
+            if (clearFbBtn) {
+                clearFbBtn.addEventListener('click', () => {
+                    localStorage.removeItem(CUSTOM_FB_KEY);
+                    document.getElementById('firebase-config-input').value = '';
+                    showToast('تمت إعادة ضبط إعدادات Firebase الافتراضية', 'info');
+                    initFirebaseRealtime();
+                });
+            }
+
+            document.querySelectorAll('.role-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchLoginRoleTab(btn.dataset.role));
+            });
+
+            const custForm = document.getElementById('form-login-customer');
+            if (custForm) custForm.addEventListener('submit', handleCustomerLogin);
+
+            const empForm = document.getElementById('form-login-employee');
+            if (empForm) empForm.addEventListener('submit', handleEmployeeLogin);
+
+            const adminForm = document.getElementById('form-login-admin');
+            if (adminForm) adminForm.addEventListener('submit', handleAdminLogin);
+
+            const guestBtn = document.getElementById('btn-browse-guest');
+            if (guestBtn) {
+                guestBtn.addEventListener('click', () => {
+                    state.currentUser = null;
+                    showToast('مرحباً بكِ في متجر 𝓼𝓸𝓼𝓴𝓪𝓪 🐾');
+                    setActiveView('home');
+                });
+            }
+
+            document.querySelectorAll('.bnav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const nav = btn.dataset.nav;
+                    if (nav === 'dashboard') {
+                        if (state.currentUser && state.currentUser.role === 'admin') setActiveView('admin');
+                        else if (state.currentUser && state.currentUser.role === 'employee') setActiveView('employee');
+                    } else {
+                        setActiveView(nav);
+                    }
+                });
+            });
+
+            const heroDiscBtn = document.getElementById('hero-discounts-btn');
+            if (heroDiscBtn) {
+                heroDiscBtn.addEventListener('click', () => {
+                    state.storeFilter = 'discounts';
+                    document.getElementById('store-filter-discounts').className = 'store-filter-btn cat-btn px-5 py-2 bg-pinky-500 text-white text-xs font-extrabold shadow-sm flex-shrink-0';
+                    document.getElementById('store-filter-all').className = 'store-filter-btn cat-btn px-5 py-2 bg-white text-pinky-600 border border-pinky-200 text-xs font-extrabold flex-shrink-0';
+                    renderStoreProducts();
+                });
+            }
+
+            const searchInp = document.getElementById('store-search-input');
+            if (searchInp) searchInp.addEventListener('input', renderStoreProducts);
+
+            document.querySelectorAll('.store-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.storeFilter = btn.dataset.filter;
+                    document.querySelectorAll('.store-filter-btn').forEach(b => {
+                        if (b.dataset.filter === state.storeFilter) {
+                            b.className = 'store-filter-btn cat-btn px-5 py-2 bg-pinky-500 text-white text-xs font-extrabold shadow-sm flex-shrink-0';
+                        } else {
+                            b.className = 'store-filter-btn cat-btn px-5 py-2 bg-white text-pinky-600 border border-pinky-200 text-xs font-extrabold flex-shrink-0';
+                        }
+                    });
+                    renderStoreProducts();
+                });
+            });
+
+            const prodGrid = document.getElementById('store-products-grid');
+            if (prodGrid) {
+                prodGrid.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.add-to-cart-btn');
+                    if (btn) addToCart(btn.dataset.addCart);
+                });
+            }
+
+            const continueBtn = document.getElementById('cart-continue-shopping-btn');
+            if (continueBtn) continueBtn.addEventListener('click', () => setActiveView('home'));
+
+            const cartContainer = document.getElementById('cart-items-container');
+            if (cartContainer) {
+                cartContainer.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.cart-qty-btn');
+                    if (!btn) return;
+                    const idx = Number(btn.dataset.cartIdx);
+                    const delta = btn.dataset.delta;
+                    if (!state.cart[idx]) return;
+                    if (delta === 'remove') {
+                        state.cart.splice(idx, 1);
+                    } else {
+                        state.cart[idx].qty += Number(delta);
+                        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+                    }
+                    saveLocalCache();
+                    updateCartBadge();
+                    renderCart();
+                });
+            }
+
+            const submitOrderBtn = document.getElementById('btn-submit-order');
+            if (submitOrderBtn) submitOrderBtn.addEventListener('click', submitCustomerOrder);
+
+            const singleChatForm = document.getElementById('form-single-chat');
+            if (singleChatForm) singleChatForm.addEventListener('submit', sendSingleChatMessage);
+
+            const empSubOrdersBtn = document.getElementById('emp-sub-orders');
+            if (empSubOrdersBtn) empSubOrdersBtn.addEventListener('click', renderEmployeeDashboard);
+
+            const empOpenChatBtn = document.getElementById('emp-open-chat-btn');
+            if (empOpenChatBtn) empOpenChatBtn.addEventListener('click', () => setActiveView('chat'));
+
+            const empOrdersBox = document.getElementById('emp-orders-container');
+            if (empOrdersBox) {
+                empOrdersBox.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.confirm-order-btn');
+                    if (btn) confirmOrder(btn.dataset.confirmOrder);
+                });
+            }
+
+            document.querySelectorAll('.admin-menu-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchAdminSection(btn.dataset.section));
+            });
+
+            const prodImgUrlInp = document.getElementById('prod-image-url');
+            if (prodImgUrlInp) prodImgUrlInp.addEventListener('input', updateProductImagePreview);
+
+            const prodImgFileInp = document.getElementById('prod-image-file');
+            if (prodImgFileInp) prodImgFileInp.addEventListener('change', handleProductImageFileUpload);
+
+            const addProdForm = document.getElementById('form-add-product');
+            if (addProdForm) addProdForm.addEventListener('submit', handleAddProduct);
+
+            const adminProdList = document.getElementById('admin-products-list');
+            if (adminProdList) {
+                adminProdList.addEventListener('click', (e) => {
+                    const discBtn = e.target.closest('.edit-disc-btn');
+                    if (discBtn) {
+                        openEditDiscountModal(discBtn.dataset.editDisc);
+                        return;
+                    }
+                    const delBtn = e.target.closest('.del-prod-btn');
+                    if (delBtn) deleteProduct(delBtn.dataset.delProd);
+                });
+            }
+
+            const editDiscForm = document.getElementById('form-edit-discount');
+            if (editDiscForm) editDiscForm.addEventListener('submit', handleSaveDiscount);
+
+            const adminOrdersList = document.getElementById('admin-orders-list');
+            if (adminOrdersList) {
+                adminOrdersList.addEventListener('click', (e) => {
+                    const confBtn = e.target.closest('.confirm-order-btn');
+                    if (confBtn) {
+                        confirmOrder(confBtn.dataset.confirmOrder);
+                        return;
+                    }
+                    const delBtn = e.target.closest('.del-order-btn');
+                    if (delBtn) deleteOrder(delBtn.dataset.delOrder);
+                });
+            }
+
+            const openAddEmpBtn = document.getElementById('btn-open-add-employee');
+            if (openAddEmpBtn) openAddEmpBtn.addEventListener('click', () => openModal('modal-add-employee'));
+
+            const createEmpForm = document.getElementById('form-create-employee');
+            if (createEmpForm) createEmpForm.addEventListener('submit', handleCreateEmployee);
+
+            const adminEmpList = document.getElementById('admin-employees-list');
+            if (adminEmpList) {
+                adminEmpList.addEventListener('click', (e) => {
+                    const chatBtn = e.target.closest('.chat-emp-btn');
+                    if (chatBtn) {
+                        state.adminChatTargetId = `emp_admin_${chatBtn.dataset.chatEmp}`;
+                        switchAdminSection('chats');
+                        return;
+                    }
+                    const codeBtn = e.target.closest('.edit-emp-code-btn');
+                    if (codeBtn) {
+                        openEditEmployeeCode(codeBtn.dataset.editEmpCode);
+                        return;
+                    }
+                    const togBtn = e.target.closest('.toggle-emp-btn');
+                    if (togBtn) {
+                        toggleEmployeeActive(togBtn.dataset.toggleEmp);
+                        return;
+                    }
+                    const delBtn = e.target.closest('.del-emp-btn');
+                    if (delBtn) deleteEmployee(delBtn.dataset.delEmp);
+                });
+            }
+
+            const editEmpCodeForm = document.getElementById('form-edit-emp-code');
+            if (editEmpCodeForm) editEmpCodeForm.addEventListener('submit', handleSaveEmployeeCode);
+
+            const adminCustList = document.getElementById('admin-customers-list');
+            if (adminCustList) {
+                adminCustList.addEventListener('click', (e) => {
+                    const chatBtn = e.target.closest('.chat-cust-btn');
+                    if (chatBtn) {
+                        state.adminChatTargetId = `cust_admin_${chatBtn.dataset.chatCust}`;
+                        switchAdminSection('chats');
+                    }
+                });
+            }
+
+            const adminChatSelect = document.getElementById('admin-chat-target-select');
+            if (adminChatSelect) {
+                adminChatSelect.addEventListener('change', (e) => {
+                    state.adminChatTargetId = e.target.value;
+                    renderAdminChat();
+                });
+            }
+
+            const adminChatForm = document.getElementById('form-admin-chat');
+            if (adminChatForm) adminChatForm.addEventListener('submit', sendAdminChatMessage);
+        }
+
+        function initAppOnce() {
+            if (window.__soskaaAppInitialized) return;
+            window.__soskaaAppInitialized = true;
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+            loadLocalCache();
+            bindAllEvents();
+            switchLoginRoleTab('customer');
+            setActiveView('login');
+            initFirebaseRealtime();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAppOnce);
+        } else {
+            initAppOnce();
+        }
+    </script>
+</body>
+</html>
